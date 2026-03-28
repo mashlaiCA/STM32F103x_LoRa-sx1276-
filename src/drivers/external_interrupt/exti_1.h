@@ -1,14 +1,14 @@
-/*
-#ifndef EXTL_1_H
-#define EXTL_1_H
 
+#ifndef EXTI_1_H
+#define EXTI_1_H
 
+#include "radiolib_stm32_hal/radiolib_stm32_hal.h"
 
 extern STM32F103RadioLibHal hal;
+
 void EXTI1_init(void);
-void EXTI1_IRQHandler(void);
+
 
 
 #endif
 
-*/

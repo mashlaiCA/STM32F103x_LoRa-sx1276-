@@ -1,9 +1,7 @@
-#include "stm32f103xb.h"
+#include "stm32f1xx.h"
 #include "gpio_hw.h"
-#include "../timeout/timeout_hw.h"
+#include "../tim2/tim2_hw.h"
 
-timeout_t timeout; 
-uint8_t timeout_ms = 10;
 
 // Initialize GPIOA clock
 void gpio_A_init(void){ 
@@ -39,22 +37,16 @@ void lora_ctrl_gpio_init()
     GPIOA->CRL |= (0x4 << (1 * 4)); // Set PA1 to Input Floating
 }
 
-/*
-void interupt_pin_init(void){
-    RCC->APB2ENR |= RCC_APB2ENR_AFIOEN; // Enable AFIO clock
-}
-*/
 
 void rst_low(void){
     GPIOB->BRR = (1 << 1); // Set PB1 low 
-    timeout_start(&timeout, timeout_ms); // Start timeout for 10 ms
-    while(!timeout_has_expired(&timeout)); // Wait until timeout has expired
+    delay_hw_ms(10); 
 }
 
 void rst_high(void){
     GPIOB->BSRR = (1 << 1); // Set PB1 high
-    timeout_start(&timeout, timeout_ms); // Start timeout for 10 ms
-    while (!timeout_has_expired(&timeout)); // Wait until timeout has expired
+     delay_hw_ms(10); 
+
 }
 
 void nss_low(void){

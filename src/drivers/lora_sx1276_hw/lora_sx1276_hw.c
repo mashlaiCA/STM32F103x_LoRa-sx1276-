@@ -18,3 +18,4 @@ uint8_t sx_read(uint8_t addr){
 
    return value; // Return the value read from the register
 }
+   

@@ -11,7 +11,15 @@
  * uses the STM32 LL (Low-Layer) library for direct hardware access.
  */
 
+ typedef enum {
+     spi_error_none = 0,      
+     spi_error_init,
+     spi_error_tx,
+     spi_error_bsy,
+     spi_error_rx,
+ } spi_error_t;
 
+ extern volatile spi_error_t spi_error;
 /**
  * @brief Initializes the SPI peripheral (SPI1) in master mode with specific settings.
  * This function configures SPI1 with the following settings:
@@ -38,5 +46,8 @@ void spi_init(void);
  * @return The byte of data received from the slave device in response to the transmitted byte.
  */
 uint8_t spi_transfer(uint8_t data);
+
+
+uint8_t spi_check_hw(void);
 
 #endif
